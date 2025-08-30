@@ -1,0 +1,14 @@
+#retrieve stock data, graph it
+import yfinance as yf
+import pandas as pd
+from pandas_datareader import data as pdr
+import datetime as dt
+import numpy as np
+end = dt.datetime.now()
+start = end - dt.timedelta(int(input("How many days in the past would you like to view this stock's performance?")))
+stock = input("Name a stock ticker: ")
+yup = yf.download(stock, start = start, end = end)
+close = yup['Close']
+log = np.log(close/close.shift(1))
+cum = log.cumsum()
+cum.plot(title ="", figsize = (10,7))
